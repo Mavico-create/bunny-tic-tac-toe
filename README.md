@@ -46,6 +46,12 @@ The visual direction draws inspiration from:
 | JavaScript | Game logic and interactivity |
 | Google Fonts | Pixelify Sans typography |
 
+## 🌐 Live Demo
+
+Try the game here: **[Bunny Tic-Tac-Toe 🐰](https://bunny-tic-tac-toe.vercel.app/)**
+
+Deployed using [Vercel](https://vercel.com/).
+
 ## 🚀 Getting Started
 
 ### Prerequisites
