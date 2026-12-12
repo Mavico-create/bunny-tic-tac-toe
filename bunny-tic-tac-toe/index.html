@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale = 1.0">
+    <title>Bunny Tic-Tac-Toe 🐰</title>
+    
+    <link rel="stylesheet" href="stylesheet.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <!-- The Pixel Stars Background-->
+        <div class="pixel-stars">
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+        </div>
+        <!-- Dark Mode Toggle -->
+        <button id ="theme-toggle" class="theme-toggle">🌙</button>
+        
+<!-- Start Menu-->
+    <div id="start-menu" class="overlay">
+        <div class="menu-box">
+            <h2>Choose Mode</h2>
+            <button id="pvp-btn"> Player vs Player </button>
+
+            <!-- Different Difficulty Levels -->
+            <div id="difficulty-container">
+                <button id="pvc-btn"> Player vs Computer </button>
+                <select id="difficulty-select">
+                    <option value="easy">Easy 🐣</option>
+                    <option value="hard">Hard 🦍</option>
+
+                </select>
+            </div>
+            
+        </div>
+    </div>
+<!-- The Game Window-->
+<div class="window" id="game-window">
+<!-- The Retro Title Bar-->
+    <div class="title-bar">
+        <div class="title-text">bunny_tictactoe.exe</div>
+        <div class="window-controls">
+            <span class="window-control" id="minimize">-</span>
+            <span class="window-control" id="maximize">[] </span>
+            <span class="window-control" id="close">X</span>
+        </div>
+    </div>
+
+<div class="window-content hidden" id ="game-container">
+    <h1>🐰 Bunny Tic-Tac-Toe 🐰</h1>
+
+    <div id="scoreboard">
+        <div class="score">🐰: <span id="score-x">0</span></div>
+        <div class="score">🥕: <span id="score-o">0</span></div>
+    </div>
+
+    <div id="status">Waiting to start...</div>
+
+<!--The Board-->
+        <div id="board">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+
+        </div>
+        
+        <button id="reset">Reset</button>
+        <button id="menu-btn">Main Menu</button>
+        </div>
+    </div>
+
+
+
+<!-- The Decor-->
+    <div class="pixel-bunny-corner">🐇</div>
+    <div class="footprints">🐾</div>
+<script src="script.js"></script>
+    </body>
+</html>

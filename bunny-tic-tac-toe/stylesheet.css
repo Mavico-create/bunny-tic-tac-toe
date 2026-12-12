@@ -1,0 +1,411 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Pixelify Sans', monospace;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #e0e0e0;
+    background-image: radial-gradient(#b0b0b0 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: #000;
+}
+
+.hidden { display: none !important; }
+
+/* The Window */
+.window {
+    width: 380px;
+    background-color: #c0c0c0;
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-bottom: 2px solid #808080;
+    border-right: 2px solid #808080;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
+    padding: 3px;
+}
+
+.title-bar {
+    background: linear-gradient(90deg, #000080, #1084d0);
+    color: white;
+    padding: 4px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.2rem;
+}
+
+.window-controls span {
+    display: inline-block;
+    background: #c0c0c0;
+    color: #000;
+    width: 16px;
+    height: 16px;
+    text-align: center;
+    line-height: 16px;
+    font-size: 1rem;
+    border-top: 1px solid #fff;
+    border-left: 1px solid #fff;
+    border-bottom: 1px solid #000;
+    border-right: 1px solid #000;
+    margin-left: 4px;
+    cursor: pointer;
+}
+
+.window-content {
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin: 0 0 10px 0;
+    color: #000080;
+    letter-spacing: 1px;
+}
+
+/* --- Game Styles ---*/
+#scoreboard {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #000080;
+}
+
+#status {
+    font-size: 1.2rem;
+    background: white;
+    margin-bottom: 15px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 2px dashed #8ab4f8;
+    width: 100%;
+}
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 10px;
+    margin-bottom: 15px;
+    background: #a2c2e8;
+    padding: 10px;
+    border-radius: 15px;
+}
+
+.cell {
+    background: white;
+    border-radius: 15px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 4rem;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.cell:hover { transform: scale(1.05); }
+.cell.x::before { content: '🐰'; }
+.cell.o::before { content: '🥕'; }
+
+.cell.win { 
+    background: #ffb6c1; /* Cute pink win animation */
+    animation: bounce 0.5s infinite alternate; 
+}
+
+@keyframes bounce { 
+    to { transform: translateY(-10px); } 
+}
+
+/* Button Group */
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+#reset, #menu-btn {
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    background: white;
+    border: 2px solid #8ab4f8;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* --- START MENU STYLES --- */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.menu-box {
+    background: #c0c0c0;
+    padding: 30px;
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-bottom: 2px solid #808080;
+    border-right: 2px solid #808080;
+    text-align: center;
+}
+
+.menu-box h2 {
+    color: #000080;
+    margin-top: 0;
+    font-size: 2rem;
+}
+
+.menu-box button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    font-size: 1.2rem;
+    background: #e0e0e0;
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-bottom: 2px solid #808080;
+    border-right: 2px solid #808080;
+    cursor: pointer;
+}
+
+.menu-box button:active {
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-bottom: 2px solid #fff;
+    border-right: 2px solid #fff;
+}
+
+#difficulty-container {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+select {
+    padding: 10px;
+    font-size: 1.2rem;
+    font-family: 'Pixelify Sans', monospace;
+    background: #e0e0e0;
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-bottom: 2px solid #808080;
+    border-right: 2px solid #808080;
+    cursor: pointer;
+    text-align: center;
+    outline: none;
+}
+
+/* --- Decorations --- */
+.pixel-bunny-corner {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-size: 4rem;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.footprints {
+    position: absolute;
+    top: 10px;
+    left: 5%;
+    font-size: 3rem;
+    opacity: 0.3;
+    transform: rotate(-20deg);
+}
+
+/* --- TOGGLE BUTTON --- */
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid #a2c2e8;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+.theme-toggle:hover { transform: scale(1.1) rotate(15deg); }
+
+/* =========================================
+   NEW CUTE DARK MODE PALETTE
+   ========================================= */
+body.dark-mode {
+    background-color: #1a1625; /* Deep midnight purple */
+    background-image: radial-gradient(#3b2b52 1px, transparent 1px);
+    color: #f0e6d2; /* Soft cream text */
+}
+
+body.dark-mode .window {
+    background-color: #2a2238; /* Dark purple window */
+    border-top-color: #4a3b5c;
+    border-left-color: #4a3b5c;
+    border-bottom-color: #110d1a;
+    border-right-color: #110d1a;
+}
+
+body.dark-mode .window-controls span {
+    background-color: #2a2238;
+    color: #f0e6d2;
+    border-top-color: #4a3b5c;
+    border-left-color: #4a3b5c;
+    border-bottom-color: #110d1a;
+    border-right-color: #110d1a;
+}
+
+body.dark-mode h1, body.dark-mode #scoreboard {
+    color: #c9a0dc; /* Soft lavender */
+}
+
+body.dark-mode #status {
+    background: #3b2b52;
+    color: #f0e6d2;
+    border-color: #c9a0dc;
+}
+
+body.dark-mode #board {
+    background: #2a2238;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+body.dark-mode .cell {
+    background: #3b2b52;
+}
+
+body.dark-mode .cell.win {
+    background: #ffb6c1; /* Cute pink win animation in dark mode too */
+}
+
+body.dark-mode #reset, 
+body.dark-mode #menu-btn {
+    background: #3b2b52;
+    color: #f0e6d2;
+    border-color: #c9a0dc;
+}
+
+body.dark-mode .theme-toggle {
+    background: #3b2b52;
+    border-color: #c9a0dc;
+    color: white;
+}
+
+body.dark-mode .menu-box {
+    background: #2a2238;
+    border-top-color: #4a3b5c;
+    border-left-color: #4a3b5c;
+    border-bottom-color: #110d1a;
+    border-right-color: #110d1a;
+    color: #f0e6d2;
+}
+
+body.dark-mode .menu-box h2 {
+    color: #c9a0dc;
+}
+
+body.dark-mode .menu-box button, 
+body.dark-mode select {
+    background: #3b2b52;
+    color: #f0e6d2;
+    border-top-color: #4a3b5c;
+    border-left-color: #4a3b5c;
+    border-bottom-color: #110d1a;
+    border-right-color: #110d1a;
+}
+
+/*=============================
+        ANIMATIONS
+===============================*/
+
+.pixel-stars {
+    position: fixed;
+    top:0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: transparent;
+
+    box-shadow: 
+    0 -4px 0 #4a69bd,
+    -4px 0 0 #4a69bd,
+    4px 0 0 #4a69bd,
+    0 4px 0 #4a69bd,
+    0 0 0 #4a69bd;
+    animation: twinkle 2s infinite alternate;
+}
+
+body.dark-mode .star {
+    box-shadow: 
+    0 -4px 0 #ffb6c1,
+    -4px 0 0 #ffb6c1,
+    4px 0 0 #ffb6c1,
+    0 4px 0 #ffb6c1,
+    0 0 0 #ffb6c1;
+}
+/*POsitions and delays*/
+.star:nth-child(1) { top: 10%; left: 15%; animation-delay: 0s;}
+.star:nth-child(2) {top:25%; left:80%; animation-delay: 0.5s;}
+.star:nth-child(3) { top: 60%; left: 10%; animation-delay: 1s;}
+.star:nth-child(4) { top: 80%; left: 85%; animation-delay: 1.5s;}
+.star:nth-child(5) { top: 60%; left: 45%; animation-delay: 0.2s;}
+.star:nth-child(6) { top: 40%; left: 50%; animation-delay: 0.4s;}
+.star:nth-child(7) { top: 15%; left: 60%; animation-delay: 0.8s;}
+.star:nth-child(8) { top: 25%; left: 75%; animation-delay: 0.6s;}
+
+/* The twinkling effect*/
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.5) rotate(0deg);}
+    50% { opacity: 1; transform: scale(1.2) rotate(45deg);}    
+}
+
+/*The pop animation*/
+.cell.x::before, .cell.o::before {
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0;}
+    100% { transform: scale(1); opacity: 1;}
+}
